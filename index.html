@@ -224,7 +224,7 @@ legend{font-size:20px;line-height:1.4;font-weight:600;padding:0;margin-bottom:8p
     lienPrerempli: "https://docs.google.com/forms/d/e/1FAIpQLScbTeFQVBBW6NSN5gwdVLaFlnIoA87727C2Of5B5mcqIpMNOA/viewform?usp=pp_url&entry.543711286=nom&entry.1256980919=prenom&entry.987272417=email&entry.210404444=direction&entry.470354332=poste&entry.1270021623=outil_prefere&entry.775507214=tache_essai&entry.7222067=identifiant&entry.1166247526=score&entry.15649236=niveau&entry.979763645=cult&entry.1345827041=prat&entry.1725292696=prom&entry.1047239164=crit&entry.676663433=secu&entry.70350290=meti&entry.1539688948=seance2&entry.1076299181=seance3&entry.165148911=competences&entry.848933926=points_forts&entry.152113731=a_consolider&entry.1238304504=detail&entry.850720400=duree",
 
     titre: "Évaluation T2 : l’IA au quotidien avec Copilot",
-    intro: "Cette évaluation dure environ 20 minutes. Elle porte sur la séance de Nesrine Ben Salah (Copilot au quotidien, exercices et fiches métier), avec un rappel sur la différence entre IA générative et IA agentique, et mesure votre progression depuis les tests précédents.\nSi vous ne connaissez pas la réponse, choisissez « Je ne sais pas » : c’est plus utile qu’une réponse au hasard. Vos réponses sont enregistrées au fur et à mesure.",
+    intro: "Cette évaluation dure environ 20 minutes. Elle mesure votre montée en compétence depuis les tests précédents, sur les notions de base de l’IA générative et de l’IA agentique, et sur l’usage de Copilot au quotidien.\nSi vous ne connaissez pas la réponse, choisissez « Je ne sais pas » : c’est plus utile qu’une réponse au hasard. Vos réponses sont enregistrées au fur et à mesure.",
     messageFin: "Merci. Ce bilan clôt le tronc commun. Gardez la tâche que vous avez choisie pour l’essai de quatre semaines : notez le temps qu’elle vous prend avant et avec Copilot, et les corrections nécessaires.",
 
     melangerQuestions: false,   // true : ordre des questions aléatoire
@@ -299,8 +299,8 @@ legend{font-size:20px;line-height:1.4;font-weight:600;padding:0;margin-bottom:8p
 
   // Scores par séance, affichés dans le bilan et envoyés au Google Form
   const SEANCES = [
-    { code: "S2", cle: "seance2", libelle: "Rappel – IA générative et IA agentique (Hajer Zaga)" },
-    { code: "S3", cle: "seance3", libelle: "Copilot au quotidien (Nesrine Ben Salah)" }
+    { code: "S2", cle: "seance2", libelle: "IA générative et IA agentique" },
+    { code: "S3", cle: "seance3", libelle: "Copilot au quotidien" }
   ];
 
   // Paliers de niveau selon le score global (%)
@@ -1601,7 +1601,7 @@ legend{font-size:20px;line-height:1.4;font-weight:600;padding:0;margin-bottom:8p
     kpi(String(r.score), "Indice au T2");
     kpi(signe(r.deltaGlobal), "Points gagnés depuis le " + (r.refNom || "test précédent"));
     kpi(r.t1 && r.t0 ? signe(r.delta0) : (r.seances[1] ? r.seances[1].score + " %" : "–"),
-      r.t1 && r.t0 ? "Points gagnés depuis le T0" : "Séance Copilot (Nesrine)");
+      r.t1 && r.t0 ? "Points gagnés depuis le T0" : "Copilot au quotidien");
     grille.appendChild(kpis);
     p.appendChild(grille);
 
@@ -1638,7 +1638,7 @@ legend{font-size:20px;line-height:1.4;font-weight:600;padding:0;margin-bottom:8p
     }
 
     // Séances
-    p.appendChild(el("h3", null, "Résultats par séance"));
+    p.appendChild(el("h3", null, "Résultats par thème"));
     r.seances.forEach(s => {
       const row = el("div", "axis");
       row.appendChild(el("div", null, s.libelle));
